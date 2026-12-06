@@ -4,7 +4,7 @@
 
 ## 发布
 
-推送至本项目的 GitHub 仓库，由 Cloudflare Workers 构建部署。部署命令为 `npx wrangler deploy`。静态资源目录由 `wrangler.jsonc` 指定。
+推送至本项目的 GitHub 仓库，由 Cloudflare Workers 构建部署。部署命令为 `npx wrangler deploy`。静态资源目录和专用域名 `laser.miolearn.cn` 由 `wrangler.jsonc` 指定。
 
 ## 图片授权
 

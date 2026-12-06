@@ -1,6 +1,9 @@
 {
   "name": "laser-parade-explainer",
   "compatibility_date": "2026-12-06",
+  "routes": [
+    { "pattern": "laser.miolearn.cn", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./site"
   }
