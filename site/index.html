@@ -3,61 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从 2025 年九三阅兵上公开亮相的 LY-1 舰载激光武器说起，一分钟读懂受激辐射、激光的方向性与海雾散射。">
-  <meta name="theme-color" content="#101a1e">
+  <meta name="description" content="从九三阅兵的 LY-1 现场影像出发，用能级互动、光波示意和灯塔场景理解激光。">
+  <meta name="theme-color" content="#0b171a">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./lab.css">
+  <script src="./lab.js" defer></script>
   <title>光之利刃｜九三阅兵与激光原理</title>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="#field">光之利刃</a>
-      <nav aria-label="页内导航"><a href="#field">阅兵影像</a><a href="#physics">激光原理</a></nav>
+      <a class="brand" href="#main">光之利刃</a>
+      <nav aria-label="页内导航">
+        <a href="#field">阅兵现场</a><a href="#physics">光的原理</a><a href="#fog">海雾实验</a><a href="#review">回顾</a>
+      </nav>
     </div>
   </header>
   <main id="main">
-    <section class="cover" id="field" aria-labelledby="site-title">
-      <div class="wrap cover-grid">
-        <div class="intro">
-          <p class="dateline"><time datetime="2025-09-03">2025.09.03</time><span>北京 · 九三阅兵</span></p>
-          <h1 id="site-title">光之利刃</h1>
-          <p class="subtitle">LY-1 舰载激光武器</p>
-          <p class="summary">在纪念中国人民抗日战争暨世界反法西斯战争胜利 80 周年的阅兵式上，LY-1 随舰载防空武器方队公开亮相。从这张现场影像出发，了解激光如何产生，以及为什么它能传播成一束方向集中的光。</p>
-          <a class="jump" href="#physics">一分钟懂原理 <span aria-hidden="true">↓</span></a>
+    <section class="cover" aria-labelledby="site-title">
+      <img class="cover-art" src="./media/parade.webp" alt="" width="1846" height="1049" fetchpriority="high">
+      <div class="wrap cover-content">
+        <p class="dateline"><time datetime="2025-09-03">2025.09.03</time><span>北京 · 九三阅兵</span></p>
+        <h1 id="site-title">光之利刃</h1>
+        <p class="subtitle">从 LY-1 的亮相，读懂一束激光</p>
+        <p class="summary">为什么激光能形成细窄的光束？为什么到了雾里，我们反而能从侧面看见光路？跟着一张现场照片，从能级跃迁一路看到灯塔的光。</p>
+        <a class="jump" href="#field">从阅兵现场开始 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="paper" id="field" aria-labelledby="field-title">
+      <div class="wrap feature">
+        <div class="feature-text">
+          <p class="eyebrow">阅兵现场</p>
+          <h2 id="field-title">照片里的 LY-1</h2>
+          <p>2025 年 9 月 3 日，在纪念中国人民抗日战争暨世界反法西斯战争胜利 80 周年的阅兵式上，LY-1 舰载激光武器随舰载防空武器方队公开亮相。</p>
+          <p>看图时，先从白色外壳上的 <strong>LY-1</strong> 字样辨认装备，再看前方可见的蓝色圆窗。这张照片记录的是装备在阅兵车上的展示状态。外观和亮相经过可以从报道核对，性能需要另有公开测试证据。</p>
+          <a class="text-link" href="https://news.bjd.com.cn/2025/09/04/11295972.shtml">阅读京报网现场报道 <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="photo">
-          <a href="./media/parade.webp" aria-label="打开 LY-1 阅兵现场大图"><img src="./media/parade.webp" alt="2025 年九三阅兵现场，运输车辆载着 LY-1 舰载激光武器通过阅兵区域" width="1846" height="1049" fetchpriority="high"></a>
-          <figcaption><span>LY-1 · 九三阅兵现场</span><span>图：中国新闻社视频截图 · <a href="https://commons.wikimedia.org/wiki/File:LY-1_2025_V-J_Parade_CNS.png">来源</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 转为 WebP</span></figcaption>
+          <a href="./media/parade.webp" aria-label="打开 LY-1 阅兵现场大图"><img src="./media/parade.webp" alt="九三阅兵现场，载车上三台白色 LY-1 装备，前方可见蓝色圆窗" width="1846" height="1049"></a>
+          <figcaption>中国新闻社视频截图 · 转为 WebP · <a href="https://commons.wikimedia.org/wiki/File:LY-1_2025_V-J_Parade_CNS.png">原图</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
         </figure>
       </div>
     </section>
-    <section class="explain wrap" id="physics" aria-labelledby="physics-title">
-      <div class="explain-title">
-        <h2 id="physics-title">一束激光，<br>是怎么来的？</h2>
-        <p>先从一个处在高能级的粒子说起。</p>
+
+    <section class="dark" id="physics" aria-labelledby="physics-title">
+      <div class="wrap science">
+        <div class="science-intro">
+          <div>
+            <p class="eyebrow">激光原理</p>
+            <h2 id="physics-title">光怎样<br>得到能量？</h2>
+            <p>把能级想成台阶。频率合适的光经过时，可以促使高能级上的粒子跳到低能级。粒子少掉的能量，变成一个加入原有光场的新光子。</p>
+          </div>
+          <figure class="science-art">
+            <img src="./media/glass.webp" width="1400" height="788" alt="带虹彩边缘的光学玻璃概念图" loading="lazy">
+            <figcaption>光学玻璃 · 概念图</figcaption>
+          </figure>
+        </div>
+        <div class="lab-frame" data-lab>
+          <noscript><p>受激辐射时，粒子从高能级跃迁到低能级，光场增加一个光子。吸收时，光场少一个光子，粒子从低能级跃迁到高能级。</p></noscript>
+        </div>
+        <div class="formula-block">
+          <p class="formula" aria-label="高能级与低能级的能量差等于普朗克常量乘以频率">E<sub>2</sub> − E<sub>1</sub> = hν</p>
+          <div><h3>多出来的能量来自哪里？</h3><p>高、低能级之差是 <i>E</i><sub>2</sub> − <i>E</i><sub>1</sub>。它等于新光子的能量 <i>hν</i>，其中 <i>h</i> 是普朗克常量，<i>ν</i> 是光的频率。把许多粒子的作用合在一起看，受激辐射增加的光子超过吸收减少的光子时，才有净受激增益。</p></div>
+        </div>
       </div>
-      <div class="steps">
-        <article>
-          <span class="index" aria-hidden="true">01</span>
-          <div><h3>受激辐射，给原来的光补上能量</h3><p>把高能级想成蓄着能量的一层台阶。频率合适的光经过时，可以促使粒子跳到较低的能级，并放出一个加入原有光学模式的光子。多出来的光能来自粒子失去的能量。</p></div>
-        </article>
-        <article>
-          <span class="index" aria-hidden="true">02</span>
-          <div><h3>相干与方向性，让光束更集中</h3><p>相干性好，意味着光波之间的相位关系保持得较稳定。激光的传播方向通常也比较集中。因此在日常光学实验中，激光能在白屏上形成清晰的小光斑。</p></div>
-        </article>
-        <article>
-          <span class="index" aria-hidden="true">03</span>
-          <div><h3>海雾会让光偏离原来的方向</h3><p>夜里有雾时，从侧面也能看到灯塔的光柱，因为雾滴把一部分光散射进眼睛。同时，留在原来传播方向上的光也因此减少。</p></div>
-        </article>
+    </section>
+
+    <section class="paper" id="beam" aria-labelledby="beam-title">
+      <div class="wrap properties">
+        <div class="section-heading">
+          <h2 id="beam-title">一束光的三个特点</h2>
+          <p>频率、相位和方向回答的是三个不同的问题。</p>
+        </div>
+        <div class="property-grid">
+          <article>
+            <div class="property-art spectrum" aria-hidden="true"><i></i></div>
+            <h3>单色性</h3><p>频率集中在多窄的范围？许多激光的光谱比普通白光窄，能量集中在更少的频率上。</p>
+          </article>
+          <article>
+            <div class="property-art phase" aria-hidden="true"><i></i><i></i><b></b></div>
+            <h3>相干性</h3><p>两列波能否保持稳定的节拍差？即使波峰错开，只要相位差保持稳定，仍可形成稳定的干涉条纹。</p>
+          </article>
+          <article>
+            <div class="property-art beam" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>方向性</h3><p>传播方向有多集中？方向性好的光束散开得慢。有限宽度的光束在真空里也会因衍射而展宽。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fog dark" id="fog" aria-labelledby="fog-title">
+      <div class="wrap feature fog-grid">
+        <figure class="photo fog-photo">
+          <img src="./media/fog.webp" alt="夜间灯塔照亮海雾，光束轮廓从侧面可见" width="1400" height="788" loading="lazy">
+          <figcaption>灯塔与海雾 · 概念图</figcaption>
+        </figure>
+        <div class="feature-text">
+          <p class="eyebrow">海雾实验</p>
+          <h2 id="fog-title">为什么雾里的光路更显眼？</h2>
+          <p>雾滴会把照来的光散射到别的方向。观察者换个位置，看到的就会不一样。</p>
+          <fieldset class="viewpoint">
+            <legend>你站在哪里？</legend>
+            <input type="radio" id="from-side" name="viewpoint" checked><label for="from-side">光束侧面</label>
+            <input type="radio" id="from-front" name="viewpoint"><label for="from-front">灯塔远处正前方</label>
+            <div class="view-result">
+              <p class="from-side"><strong>能看见光柱的轮廓。</strong> 水滴把部分光散射进了你眼睛，这是原本不会直接来到你这里的光。</p>
+              <p class="from-front"><strong>直射光可能变暗。</strong> 一部分光已偏离原来的传播方向，沿原方向到达你的光更少了。</p>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper" id="review" aria-labelledby="review-title">
+      <div class="wrap review">
+        <div class="review-visual">
+          <h2 id="review-title">三句话复盘</h2>
+          <figure class="photo">
+            <img src="./media/fiber.webp" alt="一束光纤的端面在暗处出现许多清晰的光点" width="1400" height="788" loading="lazy">
+            <figcaption>从阅兵到日常：光也在光纤中携带信息。概念图。</figcaption>
+          </figure>
+        </div>
+        <div class="review-body">
+          <ol>
+            <li>受激辐射把粒子释放的能量交给原有光场。</li>
+            <li>单色性看频率，相干性看相位关系，方向性看传播方向。</li>
+            <li>雾滴让一部分光离开原方向，侧面观察者才看得到光路。</li>
+          </ol>
+          <details><summary>自测：两列波的波峰没对齐，还可能相干吗？</summary><p>可能。例如两个同频波始终错开四分之一个周期，相位差依然稳定。相干关注的是这种关系能否保持。</p></details>
+          <details><summary>自测：从侧面看见光柱变亮，远处也会更亮吗？</summary><p>不一定。雾滴把更多光散射到侧面时，直射方向收到的光可能反而更少。</p></details>
+        </div>
       </div>
     </section>
   </main>
   <footer class="bottom">
     <div class="wrap foot">
-      <p>激光原理与技术<span class="dot">·</span>课程科普</p>
-      <nav aria-label="资料出处"><a href="https://news.bjd.com.cn/2025/09/04/11295972.shtml">阅兵报道 ↗</a><a href="https://spaceplace.nasa.gov/laser/en/">NASA 激光科普 ↗</a></nav>
+      <p>激光原理与技术 · 课程科普</p>
+      <nav aria-label="资料出处">
+        <a href="https://news.bjd.com.cn/2025/09/04/11295972.shtml">京报网阅兵报道 ↗</a>
+        <a href="https://spaceplace.nasa.gov/laser/en/">NASA 激光科普 ↗</a>
+        <a href="https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference">OpenStax 相干与干涉 ↗</a>
+        <a href="https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution">OpenStax 衍射 ↗</a>
+        <a href="https://www.star.nesdis.noaa.gov/portfolio/detail_Visibility.php">NOAA 大气能见度 ↗</a>
+      </nav>
     </div>
   </footer>
 </body>
